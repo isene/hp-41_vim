@@ -1,124 +1,25 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect x="0" y="0" width="200" height="200" fill="#0f1419"/>
-  
-  <!-- VIM editor window -->
-  <rect x="25" y="30" width="150" height="130" rx="5" fill="#1e1e1e" stroke="#444" stroke-width="2"/>
-  
-  <!-- VIM title bar -->
-  <rect x="25" y="30" width="150" height="20" rx="5 5 0 0" fill="#2d2d2d"/>
-  <text x="100" y="43" font-family="monospace" font-size="9" fill="#fff" text-anchor="middle">program.41 - VIM</text>
-  
-  <!-- HP-41 calculator (smaller) -->
-  <g transform="translate(160, 40)">
-    <!-- Calculator body -->
-    <rect x="-15" y="-10" width="30" height="40" rx="3" fill="#2c2c2c" stroke="#444" stroke-width="1"/>
-    <!-- Display -->
-    <rect x="-12" y="-7" width="24" height="6" rx="1" fill="#0a4d0a" stroke="#333" stroke-width="0.5"/>
-    <text x="0" y="-2" font-family="monospace" font-size="3" fill="#00ff00" text-anchor="middle">RUNNING...</text>
-    <!-- Keyboard simplified -->
-    <g fill="#1a1a1a" stroke="#666" stroke-width="0.3">
-      <rect x="-10" y="3" width="4" height="3" rx="0.3"/>
-      <rect x="-4" y="3" width="4" height="3" rx="0.3"/>
-      <rect x="2" y="3" width="4" height="3" rx="0.3"/>
-      <rect x="8" y="3" width="4" height="3" rx="0.3"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#0a0a14"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2b84b"/>
+      <stop offset="100%" stop-color="#b7791f"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="url(#bg)" stroke="url(#ring)" stroke-width="3"/>
+  <rect x="64" y="56" width="128" height="100" rx="6" fill="#0a0a14" stroke="#f2b84b" stroke-width="3"/>
+  <line x1="76" y1="70" x2="76" y2="140" stroke="#888" stroke-width="8" stroke-dasharray="4 10"/>
+  <g stroke-width="5" stroke-linecap="round">
+    <line x1="90" y1="72" x2="126" y2="72" stroke="#f2b84b"/>
+    <line x1="98" y1="86" x2="162" y2="86" stroke="#f4ead8"/>
+    <line x1="98" y1="100" x2="146" y2="100" stroke="#b7791f"/>
+    <line x1="98" y1="114" x2="136" y2="114" stroke="#f4ead8"/>
+    <line x1="90" y1="128" x2="114" y2="128" stroke="#f2b84b"/>
   </g>
-  
-  <!-- Code editor content with HP-41 syntax -->
-  <g font-family="monospace" font-size="7">
-    <!-- Line numbers -->
-    <g fill="#666">
-      <text x="30" y="65">001</text>
-      <text x="30" y="73">002</text>
-      <text x="30" y="81">003</text>
-      <text x="30" y="89">004</text>
-      <text x="30" y="97">005</text>
-      <text x="30" y="105">006</text>
-      <text x="30" y="113">007</text>
-      <text x="30" y="121">008</text>
-      <text x="30" y="129">009</text>
-      <text x="30" y="137">010</text>
-    </g>
-    
-    <!-- HP-41 code with syntax highlighting -->
-    <g>
-      <!-- Labels highlighted -->
-      <text x="50" y="65" fill="#c586c0">*LBL "SOLVE"</text>
-      
-      <!-- Comments highlighted -->
-      <text x="50" y="73" fill="#6a9955">; Initialize solver</text>
-      
-      <!-- Instructions -->
-      <text x="50" y="81" fill="#569cd6">CF</text>
-      <text x="65" y="81" fill="#d7ba7d">25</text>
-      
-      <text x="50" y="89" fill="#569cd6">CLRG</text>
-      
-      <text x="50" y="97" fill="#9cdcfe">"FUNCTION?"</text>
-      
-      <text x="50" y="105" fill="#569cd6">PROMPT</text>
-      
-      <text x="50" y="113" fill="#569cd6">STO</text>
-      <text x="70" y="113" fill="#d7ba7d">01</text>
-      
-      <text x="50" y="121" fill="#569cd6">XEQ</text>
-      <text x="70" y="121" fill="#ce9178">IND</text>
-      <text x="90" y="121" fill="#d7ba7d">01</text>
-      
-      <text x="50" y="129" fill="#569cd6">RCL</text>
-      <text x="70" y="129" fill="#d7ba7d">02</text>
-      
-      <text x="50" y="137" fill="#c586c0">*LBL 01</text>
-    </g>
-    
-    <!-- Cursor -->
-    <rect x="85" y="130" width="1" height="8" fill="#fff">
-      <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  
-  <!-- VIM mode indicator -->
-  <rect x="25" y="145" width="150" height="15" fill="#2d2d2d"/>
-  <text x="30" y="155" font-family="monospace" font-size="8" fill="#00ff00">-- NORMAL --</text>
-  <text x="170" y="155" font-family="monospace" font-size="8" fill="#666" text-anchor="end">10,8</text>
-  
-  <!-- Syntax highlighting legend -->
-  <g transform="translate(35, 175)" opacity="0.8">
-    <text x="0" y="0" font-family="monospace" font-size="6" fill="#fff">Syntax Highlighting:</text>
-    
-    <rect x="0" y="3" width="8" height="6" fill="#c586c0"/>
-    <text x="10" y="8" font-family="monospace" font-size="5" fill="#c586c0">Labels</text>
-    
-    <rect x="40" y="3" width="8" height="6" fill="#569cd6"/>
-    <text x="50" y="8" font-family="monospace" font-size="5" fill="#569cd6">Instructions</text>
-    
-    <rect x="90" y="3" width="8" height="6" fill="#d7ba7d"/>
-    <text x="100" y="8" font-family="monospace" font-size="5" fill="#d7ba7d">Numbers</text>
-  </g>
-  
-  <!-- VIM logo -->
-  <g transform="translate(15, 15)" opacity="0.6">
-    <text x="0" y="0" font-family="serif" font-size="10" fill="#019833" font-weight="bold">VIM</text>
-  </g>
-  
-  <!-- Features -->
-  <g transform="translate(110, 175)" opacity="0.7">
-    <text x="0" y="0" font-family="monospace" font-size="6" fill="#fff">Features:</text>
-    <text x="0" y="8" font-family="monospace" font-size="5" fill="#60a5fa">• Auto-completion</text>
-    <text x="0" y="14" font-family="monospace" font-size="5" fill="#60a5fa">• Syntax check</text>
-    <text x="0" y="20" font-family="monospace" font-size="5" fill="#60a5fa">• Code folding</text>
-  </g>
-  
-  <!-- Connection indicator -->
-  <g transform="translate(140, 65)" opacity="0.7">
-    <path d="M 0,0 L 10,0 L 7,-3 M 10,0 L 7,3" stroke="#60a5fa" stroke-width="1.5" fill="none">
-      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
-    </path>
-  </g>
-  
-  <!-- Text -->
-  <text x="100" y="192" font-family="monospace" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold">HP-41 VIM Plugin</text>
-  <text x="100" y="202" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">Syntax Highlighting for .41 Files</text>
+  <rect x="120" y="122" width="7" height="12" fill="#f4ead8"/>
+  <text x="128" y="210" font-family="monospace" font-size="24" font-weight="bold" fill="url(#ring)" text-anchor="middle" letter-spacing="3">vim</text>
+  <text x="128" y="228" font-family="monospace" font-size="8" fill="#888" text-anchor="middle">HP-41 syntax for Vim</text>
 </svg>
